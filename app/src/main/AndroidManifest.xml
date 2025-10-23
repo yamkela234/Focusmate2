@@ -1,0 +1,43 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Network for Firebase/Firestore -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Needed later for app blocking (granted by user in Settings) -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Focusmate">
+
+        <!-- Onboarding flow screens -->
+        <activity android:name=".ui.onboarding.OnboardingActivity" android:exported="false" />
+        <activity android:name=".ui.onboarding.AddTimetableItemActivity" android:exported="false" />
+        <activity android:name=".ui.onboarding.TimetableActivity" android:exported="false" />
+        <activity android:name=".ui.onboarding.AddGoalsActivity" android:exported="false" />
+        <activity android:name=".ui.onboarding.AppBlockerSetupActivity" android:exported="false" />
+
+        <!-- Launcher -->
+        <activity
+            android:name=".ui.onboarding.WelcomeActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Auth + Main -->
+        <activity android:name=".ui.auth.LoginActivity" android:exported="false" />
+        <activity android:name=".ui.auth.SignUpActivity" android:exported="false" />
+        <activity android:name=".ui.main.MainActivity" android:exported="false" />
+
+    </application>
+</manifest>
