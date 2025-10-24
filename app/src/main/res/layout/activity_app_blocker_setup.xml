@@ -1,67 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/root"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:background="?android:attr/windowBackground"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp">
+    android:layout_height="match_parent">
 
+    <!-- Illustration -->
+    <ImageView
+        android:id="@+id/imgUsageAccess"
+        android:src="@drawable/ic_app_blocker"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:contentDescription="App blocker illustration"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Title -->
     <TextView
-        android:id="@+id/title"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="App Blocker Setup"
+        android:id="@+id/tvTitle"
+        android:text="Enable App Usage Access"
         android:textSize="22sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:gravity="center"
+        android:layout_marginBottom="8dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
+    <!-- Description -->
     <TextView
-        android:id="@+id/desc"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="FocusMate needs Usage Access to detect distracting apps while you’re focusing."
-        android:layout_marginTop="12dp"
-        app:layout_constraintTop_toBottomOf="@id/title"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:id="@+id/tvDescription"
+        android:text="FocusMate needs permission to monitor app usage so it can block distractions while you study."
+        android:textSize="16sp"
+        android:textColor="?android:attr/textColorSecondary"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
     <!-- Status pill -->
     <TextView
         android:id="@+id/statusPill"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
         android:text="Not granted"
         android:textStyle="bold"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="6dp"
-        android:background="@android:color/darker_gray"
         android:textColor="@android:color/white"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/desc"
-        app:layout_constraintStart_toStartOf="parent"/>
+        android:background="@drawable/bg_status_pill"
+        android:gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="8dp"
+        android:layout_marginBottom="32dp" />
 
-    <Button
+    <!-- Buttons -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnOpenSettings"
-        android:layout_width="0dp"
+        android:text="Open Settings"
+        style="@style/Widget.Material3.Button.ElevatedButton"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Open Usage Access Settings"
-        android:layout_marginTop="24dp"
-        app:layout_constraintTop_toBottomOf="@id/statusPill"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:layout_marginBottom="12dp"
+        app:icon="@drawable/ic_settings"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnContinue"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
         android:text="Continue"
         android:enabled="false"
-        android:layout_marginTop="12dp"
-        app:layout_constraintTop_toBottomOf="@id/btnOpenSettings"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

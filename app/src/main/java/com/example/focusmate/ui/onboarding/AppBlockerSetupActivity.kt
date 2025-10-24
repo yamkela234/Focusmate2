@@ -7,6 +7,8 @@ import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.example.focusmate.R
 import com.example.focusmate.databinding.ActivityAppBlockerSetupBinding
 
 class AppBlockerSetupActivity : AppCompatActivity() {
@@ -18,17 +20,18 @@ class AppBlockerSetupActivity : AppCompatActivity() {
         binding = ActivityAppBlockerSetupBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Initial UI state
         refreshPermissionUi()
 
         binding.btnOpenSettings.setOnClickListener {
-            // Opens the system screen where the user grants Usage Access
             startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-            Toast.makeText(this, "Find \"FocusMate\" and grant Usage Access.", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                "Scroll to find FocusMate and toggle Usage Access ON.",
+                Toast.LENGTH_LONG
+            ).show()
         }
 
         binding.btnContinue.setOnClickListener {
-            // Only enabled when permission is granted
             setResult(RESULT_OK)
             finish()
         }
@@ -36,21 +39,26 @@ class AppBlockerSetupActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // When coming back from Settings, update UI
         refreshPermissionUi()
     }
 
     private fun refreshPermissionUi() {
         val granted = hasUsageAccess()
+        val pillColor: Int
+        val pillText: String
+
         if (granted) {
-            binding.statusPill.text = "Granted"
-            binding.statusPill.setBackgroundColor(getColor(android.R.color.holo_green_dark))
+            pillText = "Granted"
+            pillColor = ContextCompat.getColor(this, android.R.color.holo_green_dark)
             binding.btnContinue.isEnabled = true
         } else {
-            binding.statusPill.text = "Not granted"
-            binding.statusPill.setBackgroundColor(getColor(android.R.color.darker_gray))
+            pillText = "Not granted"
+            pillColor = ContextCompat.getColor(this, android.R.color.darker_gray)
             binding.btnContinue.isEnabled = false
         }
+
+        binding.statusPill.text = pillText
+        binding.statusPill.background.setTint(pillColor)
     }
 
     private fun hasUsageAccess(): Boolean {
